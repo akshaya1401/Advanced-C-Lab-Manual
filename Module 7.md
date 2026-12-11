@@ -15,13 +15,37 @@ Else
 6.	Return 0
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+struct eligible
+{
+    int age;
+    char n[50];
+};
 
+int main()
+{
+    struct eligible e;
+
+    printf("Enter name and age: ");
+    scanf("%s %d", e.n, &e.age);
+
+    if (e.age <= 6)
+        printf("Vaccine Eligibility: No\n");
+    else
+        printf("Vaccine Eligibility: Yes\n");
+
+    printf("Name: %s\n", e.n);
+    printf("Age: %d\n", e.age);
+
+    return 0;
+}
+```
 
 Output:
+<img width="876" height="152" alt="image" src="https://github.com/user-attachments/assets/fb311a29-dac7-46a6-9a74-3badb62cf9e2" />
 
-//paste your output here
 
 
 Result:
@@ -44,15 +68,42 @@ Algorithm:
  
 Program:
 
-//type your code here
+```
 
+#include <stdio.h>
 
+struct numbers
+{
+    int a, b;
+};
 
+struct numbers add(struct numbers n)
+{
+    struct numbers result;
+    result.a = n.a + n.b;
+    return result;
+}
+
+int main()
+{
+    struct numbers n, sum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &n.a, &n.b);
+
+    sum = add(n);
+
+    printf("Sum = %d", sum.a);
+
+    return 0;
+}
+```
 
 Output:
+<img width="512" height="157" alt="image" src="https://github.com/user-attachments/assets/10311837-8a13-4ff4-bcce-61e87fa38079" />
 
 
-//paste your output here
+
 
 
 
@@ -85,16 +136,40 @@ Use scanf to input the file name into the name array.
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    FILE *p;
+    char name[100];
 
+    printf("Enter file name: ");
+    scanf("%s", name);
 
+    p = fopen(name, "w");
 
+    if (p == NULL)
+    {
+        printf("File creation failed");
+        return 1;
+    }
+
+    printf("File created successfully\n");
+    printf("File opened successfully\n");
+
+    fclose(p);
+
+    printf("File closed successfully");
+
+    return 0;
+}
+```
 
 Output:
 
 
-//paste your output here
+<img width="667" height="210" alt="image" src="https://github.com/user-attachments/assets/068d493d-2bd2-4e5a-982b-6f8578665a69" />
 
 
 
@@ -132,16 +207,54 @@ Use scanf to input the file name into the name array and the number of strings i
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
 
-//type your code here
+#include <stdio.h>
 
+int main()
+{
+    FILE *p;
+    char name[100], text[100];
+    int num, i;
 
+    printf("Enter file name: ");
+    scanf("%s", name);
+
+    printf("Enter number of strings: ");
+    scanf("%d", &num);
+
+    p = fopen(name, "w");
+
+    if (p == NULL)
+    {
+        printf("File opening failed");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    for (i = 0; i < num; i++)
+    {
+        printf("Enter string: ");
+        scanf(" %[^\n]", text);
+        fputs(text, p);
+        fputs("\n", p);
+    }
+
+    fclose(p);
+
+    printf("Data added successfully");
+
+    return 0;
+}
+```
 
 
 Output:
 
+<img width="882" height="207" alt="image" src="https://github.com/user-attachments/assets/3a4d126c-019f-45a9-b3a4-ec12e439e69a" />
 
-//paste your output here
+
 
 
 
@@ -187,15 +300,56 @@ Algorithm:
 
 Program:
 
-//type your code here
+```
 
+#include <stdio.h>
+#include <stdlib.h>
 
+struct subject
+{
+    char name[50];
+    int marks;
+};
 
+int main()
+{
+    struct subject *s;
+    int n, i;
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
+
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+
+    if (s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter subject name and marks: ");
+        scanf("%s %d", s[i].name, &s[i].marks);
+    }
+
+    printf("\nSubject Details:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Name: %s\tMarks: %d\n", s[i].name, s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+```
 
 Output:
 
 
-//paste your output here
+<img width="642" height="272" alt="image" src="https://github.com/user-attachments/assets/47e9865e-3735-4a42-a13c-763efdd292d7" />
 
 
 
